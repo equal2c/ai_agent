@@ -6,6 +6,8 @@ from catalog.tests.factories import make_category, make_product
 
 
 class SmokeTest(TestCase):
+    # 기능: 화면이 열린다 (번호 없음) · F-COMMON-001 · T-COMMON-001-FUNC-001
+    # 경우: 홈 · 상품 목록 · 케이크 종류 목록 · 상품 상세 열기 → 모두 200
     def test_pages_open(self):
         cake = make_category("케이크", "cake")
         product = make_product("시험 상품", cake)
