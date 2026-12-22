@@ -48,7 +48,7 @@ def reservation_new(request):
         message = f"한 번에 1~{settings.RESERVATION_MAX_QUANTITY}개까지 예약할 수 있습니다."
     elif pickup_date < now.date() or pickup_date > now.date() + datetime.timedelta(days=settings.RESERVATION_MAX_DAYS):
         message = f"픽업은 오늘부터 {settings.RESERVATION_MAX_DAYS}일 이내로만 예약할 수 있습니다."
-    elif int(pickup_date.strftime("%w")) == setting.closed_weekday:
+    elif pickup_date.weekday() == setting.closed_weekday:
         message = f"선택한 날({WEEKDAYS[setting.closed_weekday]}요일)은 {store.name} 휴무일입니다."
     else:
         last_pickup = (
@@ -63,7 +63,7 @@ def reservation_new(request):
             capacity = DailyCapacity.objects.filter(store=store, product=product).first()
             daily_limit = capacity.daily_limit if capacity else settings.RESERVATION_DEFAULT_DAILY_LIMIT
             already = (
-                Reservation.objects.filter(store=store, product=product, pickup_at=pickup_at).aggregate(total=Sum("quantity"))["total"]
+                Reservation.objects.filter(store=store, product=product, pickup_at__date=pickup_date).aggregate(total=Sum("quantity"))["total"]
                 or 0
             )
             if already + quantity > daily_limit:
