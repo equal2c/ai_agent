@@ -8,4 +8,4 @@
   </select>
   <button type="submit" id="tier-apply">적용</button>
 </form>
-{% if member_tier == "gold" %}<span class="banner" id="member-banner">골드 회원 10% 할인</span>{% endif %}
+{% if member_tier == "gold" %}{% load member %}<span class="banner" id="member-banner">골드 회원 {{ member_tier|discount_rate }}% 할인</span>{% endif %}
